@@ -1,5 +1,6 @@
 """Profile Manager — S-P, independent of the geometry engine."""
 from copy import deepcopy
+import math
 
 
 _LOW_PROFILE_COMBINATIONS = {
@@ -29,17 +30,71 @@ _FAMILY_VARIANTS = {
 }
 
 
+def _datum(value, status, refs, scope):
+    return {"value": value, "status": status, "refs": refs, "scope": scope}
+
+
+def _family_dimensions(family, variant="1u-standard"):
+    """LP-01.1 family catalogue data, not dimensions of a verified mold."""
+    scope = "family_1u_standard" if variant == "1u-standard" else "selected_variant"
+    standard = variant == "1u-standard"
+    unknown = lambda: _datum(None, "unverified", (), scope)
+    mbk = family == "MBK"
+    return {
+        "xMm": _datum(17.5, "nominal", ("F01",), scope) if mbk and standard else unknown(),
+        "yMm": _datum(16.5, "nominal", ("F01",), scope) if mbk and standard else unknown(),
+        "zMm": _datum(4 if mbk else 4.6, "nominal", ("F02",), scope) if standard else unknown(),
+        "referenceXMm": unknown() if mbk or not standard else _datum(18.3, "reference", ("C02", "C03"), scope),
+        "referenceYMm": unknown() if mbk or not standard else _datum(18.3, "reference", ("C02", "C03"), scope),
+        "typicalPitchMm": _datum((18, 17) if mbk else (19.05, 19.05), "reference",
+                                 ("F03", "C01") if mbk else ("F03", "C02"), "layout_convention"),
+    }
+
+
+def _variant_size(family, variant):
+    refs = _FAMILY_VARIANTS[family].get(variant, ())
+    # The documented variant label records units, not millimetres or layout geometry.
+    if refs and variant == "homing":
+        return _datum(1, "documented", refs, "family_variant_label")
+    if refs and variant[0].isdigit():
+        return _datum(float(variant.split("u", 1)[0]), "documented", refs, "family_variant_label")
+    return _datum(None, "unverified", (), "family_variant_label")
+
+
+def _layout_pitch(value):
+    if value is None:
+        return _datum(None, "unverified", (), "keyboard_layout")
+    if (not isinstance(value, (tuple, list)) or len(value) != 2
+            or any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in value)):
+        raise ValueError("Layout pitch must contain two positive finite millimetre values")
+    return _datum(tuple(value), "caller_provided", ("caller",), "keyboard_layout")
+
+
 class ProfileManager:
     def __init__(self, historical_profiles):
         self._historical = deepcopy(historical_profiles)
 
     def catalog(self):
-        """Return historical profiles and V1 combination descriptors, not geometry profiles."""
+        """Return historical profiles and LP combination descriptors, not geometry profiles."""
         catalog = deepcopy(self._historical)
         for profile_id, (family, process, stock, custom, stock_refs) in _LOW_PROFILE_COMBINATIONS.items():
             catalog[profile_id] = {
                 "profile": family, "process": process,
                 "surface": "top", "variant": "1u-standard",
+                "dimensions": _family_dimensions(family),
+                "sizeU": _variant_size(family, "1u-standard"),
+                "physicalOrientation": _datum(None, "unverified", (), "physical_mounting"),
+                "stem": _datum("Choc V1" if family == "MBK" else "MX cross",
+                               "documented", ("F01", "F03", "F12") if family == "MBK"
+                               else ("F02", "F03", "F07", "F10"), "family_classification"),
+                "mold": None, "revision": None, "mechanicalCompatibility": None,
+                "layoutPitchMm": _layout_pitch(None),
+                "topProjectedMm": None, "topRadiiMm": None,
+                "drawingAreaMm": None, "safeRegionMm": None, "marginMm": None,
+                "minStrokeMm": None, "minGapMm": None, "resolutionMm": None,
+                "registrationToleranceMm": None, "repeatabilityMm": None,
+                "calibrationStatus": "unverified", "regionScope": "absent",
+                "containment": None,
                 "evidence": {
                     "scope": "combination_catalogue",
                     "source": "ZKS-LP-01.1-AUDITORIA.md",
@@ -56,12 +111,18 @@ class ProfileManager:
             }
         return catalog
 
-    def resolve_selection(self, profile_id, *, variant="1u-standard", surface="top"):
+    def resolve_selection(self, profile_id, *, variant="1u-standard", surface="top", layout_pitch_mm=None, physical_orientation=None):
         """Resolve a low-profile combination; other requests remain ineligible."""
         if profile_id not in _LOW_PROFILE_COMBINATIONS:
             raise KeyError(profile_id)
         selection = self.catalog()[profile_id]
         selection.update(profileId=profile_id, variant=variant, surface=surface,
+                         layoutPitchMm=_layout_pitch(layout_pitch_mm),
+                         dimensions=_family_dimensions(selection["profile"], variant),
+                         sizeU=_variant_size(selection["profile"], variant),
+                         physicalOrientation=_datum(physical_orientation,
+                             "unverified" if physical_orientation is None else "caller_provided",
+                             () if physical_orientation is None else ("caller",), "physical_mounting"),
                          draftEligible=variant == "1u-standard" and surface == "top")
         if selection["draftEligible"]:
             selection["variantStatus"] = "priority_draft"
@@ -70,3 +131,21 @@ class ProfileManager:
         else:
             selection["variantStatus"] = "not_in_catalogue"
         return selection
+
+    def evaluate_drawing(self, selection, drawing, *, safe_region=None):
+        """V2: report absent region without evaluating; actual containment is V3."""
+        from zks_geometry import Drawing, GeometryError
+        from zks_geometry.guard import validate_polygon
+
+        if not isinstance(selection, dict) or selection.get("profileId") not in _LOW_PROFILE_COMBINATIONS:
+            raise ValueError("Unknown low-profile selection")
+        family, process, *_ = _LOW_PROFILE_COMBINATIONS[selection["profileId"]]
+        if (selection.get("profile"), selection.get("process")) != (family, process):
+            raise ValueError("Inconsistent low-profile combination identity")
+        if not isinstance(drawing, Drawing):
+            raise GeometryError("An admitted Drawing is required")
+        if safe_region is not None:
+            validate_polygon(safe_region)
+            raise NotImplementedError("Explicit region evaluation is deferred to V3")
+        return {"containment": None, "regionScope": "absent",
+                "calibrationStatus": "unverified", "productionAllowed": False}
