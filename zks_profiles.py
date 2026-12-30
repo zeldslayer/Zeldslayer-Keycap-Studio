@@ -2,6 +2,8 @@
 from copy import deepcopy
 from hashlib import sha256
 import math
+import re
+import unicodedata
 
 
 _LOW_PROFILE_COMBINATIONS = {
@@ -10,6 +12,14 @@ _LOW_PROFILE_COMBINATIONS = {
     "LP-03": ("LPF", "dye-sub", "not_confirmed", "not_confirmed", ("F02", "F08")),
     "LP-04": ("LPF", "laser-opaque", "not_confirmed", "not_confirmed", ("F07", "F08")),
     "LP-05": ("LPF", "shine-through", "documented", "listed", ("F07", "F08")),
+}
+
+
+# LP-01.1 §2: documented stock technique, never a claim about selected custom context.
+_STOCK_MARKING_METHOD = {
+    "LP-01": ("dye-sub", ("F01", "F05", "F12")),
+    "LP-02": ("laser", ("F01", "F06")),
+    "LP-05": ("laser", ("F07", "F08")),
 }
 
 
@@ -132,18 +142,49 @@ def _resolve_optical(process, optical):
 
 
 _CONTEXT_FIELDS = ("provider", "channel", "material", "mold", "revision",
-                   "editor", "editorVersion", "editorConfiguration")
+                   "editor", "editorVersion", "editorConfiguration", "markingMethod")
 
 
 def _known(value):
-    return (isinstance(value, str) and bool(value.strip())
-            and value.strip().lower() not in ("unknown", "unverified", "not_confirmed", "n/a", "null"))
+    if not isinstance(value, str):
+        return False
+    # Recognize explicit unknown markers without normalizing exact identity values.
+    marker = "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
+                     if not unicodedata.combining(c))
+    marker = " ".join(marker.replace("_", " ").replace("-", " ").split())
+    return any(c.isalnum() for c in marker) and marker.strip(" .?!…") not in {
+        "unknown", "unverified", "not confirmed", "not verified", "not specified",
+        "unspecified", "n/a", "null", "none", "tbd", "pending",
+        "desconocido", "desconocida", "no confirmado", "no confirmada",
+        "no verificado", "no verificada", "no especificado", "no especificada",
+        "sin identificar", "pendiente", "sin confirmar", "no consta",
+        "not known", "not available", "n/d", "n.d", "n.a", "sin datos", "no disponible",
+        "unknown provider", "unconfirmed", "por confirmar", "not applicable", "no aplica",
+    }
+
+
+def _selected_marking_method(value):
+    # Only the two techniques in the ratified combinations are identifiable here.
+    # Other declarations remain literal in the observation history, not new capabilities.
+    known = value in ("dye-sub", "laser")
+    return _datum(value if known else None,
+                  "caller_provided" if known else "unverified",
+                  ("caller",) if known else (), "selected_context")
 
 
 def _metric_reference(value):
-    return (isinstance(value, dict) and value.get("unit") == "mm"
-            and _known(value.get("reference")) and type(value.get("length")) in (int, float)
-            and math.isfinite(value["length"]) and value["length"] > 0)
+    if (not isinstance(value, dict) or value.get("unit") != "mm"
+            or value.get("kind") not in ("metric_artifact", "editor_dimension")
+            or not _known(value.get("reference"))
+            or type(value.get("length")) not in (int, float)):
+        return False
+    reference = "".join(c for c in unicodedata.normalize("NFKD", value["reference"].casefold())
+                        if not unicodedata.combining(c))
+    # A typed declaration is still not an authenticated measurement.
+    if re.search(r"zoom|%|\b(?:px|pixels?|pixeles?|percent|per cent|por ciento|magnification|magnified|"
+                 r"magnificacion|ampliacion|aumento|screen scale|escala de pantalla|svg nominal|nominal svg)\b|\d\s*px\b", reference):
+        return False
+    return math.isfinite(value["length"]) and value["length"] > 0
 
 
 def _digital_evidence(selection, context, history):
@@ -168,7 +209,13 @@ def _digital_evidence(selection, context, history):
         required += ("polarity",)
     if selection["process"] == "shine-through":
         required += ("led",)
-    complete = (selection["variant"] in _FAMILY_VARIANTS[selection["profile"]]
+    requested_method = {"dye-sub": "dye-sub", "laser-opaque": "laser"}.get(selection["process"])
+    complete = (identity["markingMethod"] in ("dye-sub", "laser")
+                and (requested_method is None or identity["markingMethod"] == requested_method)
+                and selection["variant"] in _FAMILY_VARIANTS[selection["profile"]]
+                and selection["variant"] != "thumb-unspecified"
+                and selection["surface"] == "top"
+                and identity["channel"] in ("stock", "custom")
                 and all(_known(identity[key]) for key in required))
     records = deepcopy(list(history))
     applicable = []
@@ -205,8 +252,12 @@ class ProfileManager:
         """Return historical profiles and LP combination descriptors, not geometry profiles."""
         catalog = deepcopy(self._historical)
         for profile_id, (family, process, stock, custom, stock_refs) in _LOW_PROFILE_COMBINATIONS.items():
+            method, method_refs = _STOCK_MARKING_METHOD.get(profile_id, (None, ()))
             catalog[profile_id] = {
                 "profile": family, "process": process,
+                "stockMarkingMethod": _datum(method, "documented" if method else "unverified",
+                                             method_refs, "stock_catalogue"),
+                "markingMethod": _selected_marking_method(None),
                 "surface": "top", "variant": "1u-standard",
                 "dimensions": _family_dimensions(family),
                 "sizeU": _variant_size(family, "1u-standard"),
@@ -262,6 +313,8 @@ class ProfileManager:
             selection["optical"] = _resolve_optical(selection["process"], optical)
         if evidence_context is not None or evidence_history:
             selection["digitalEvidence"] = _digital_evidence(selection, evidence_context, evidence_history)
+            selection["markingMethod"] = _selected_marking_method(
+                selection["digitalEvidence"]["context"]["markingMethod"])
         return selection
 
     def evaluate_drawing(self, selection, drawing, *, safe_region=None, offsets=None, allow_reposition=False, obstacles=(),
@@ -315,6 +368,8 @@ class ProfileManager:
                 context = {key: digital["context"].get(key) for key in _CONTEXT_FIELDS}
                 result["digitalEvidence"] = _digital_evidence(
                     dict(selection, optical=optical or {}), context, digital["history"])
+                result["markingMethod"] = _selected_marking_method(
+                    result["digitalEvidence"]["context"]["markingMethod"])
         if type(allow_reposition) is not bool:
             raise ValueError("Explicit boolean reposition authorization required")
         if type(manual_overrides_optical) is not bool or (manual_overrides_optical and offsets is None):

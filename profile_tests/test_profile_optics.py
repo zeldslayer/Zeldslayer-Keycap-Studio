@@ -73,7 +73,8 @@ class ProfileOpticsTests(unittest.TestCase):
                    "led": "north", "polarity": "positive", "confirmMask": True}
         context = {"provider": "synthetic-A", "channel": "custom", "material": "ABS",
                    "mold": "mold-A", "revision": "r1", "editor": "synthetic-editor",
-                   "editorVersion": "v1", "editorConfiguration": "settings-A"}
+                   "editorVersion": "v1", "editorConfiguration": "settings-A",
+                   "markingMethod": "laser"}
         identity = dict(context, profileId="LP-02", profile="MBK", process="shine-through",
                         variant="1u-standard", surface="top", orientation="normal",
                         led="north", polarity="positive", intent="monochrome", confirmMask=True,
@@ -221,6 +222,7 @@ class ProfileOpticsTests(unittest.TestCase):
                 self.assertIsNone(observed["applicable"][0]["measurementMm"])
                 self.assertEqual(observed["history"][0]["scaleReference"], scale)
         # Explicit caller reference, not an independently verified scale or fabrication tolerance.
-        metric = {"unit": "mm", "length": 6, "reference": "synthetic ruler"}
+        metric = {"unit": "mm", "length": 6, "reference": "synthetic ruler",
+                  "kind": "metric_artifact"}
         self.assertEqual(observe(metric)["applicable"][0]["measurementMm"], 4)
         self.assertIsNone(observe(metric, float("inf"))["applicable"][0]["measurementMm"])
