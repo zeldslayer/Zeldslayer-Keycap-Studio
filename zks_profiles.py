@@ -218,6 +218,24 @@ def _metric_reference(value, source, measurement):
             == Fraction(str(value["targetSpanPx"])) * Fraction(str(value["referenceLengthMm"])))
 
 
+def _matching_identity(historical, identity):
+    """Compare the existing identity domains before Python value equality."""
+    if historical.keys() != identity.keys():
+        return False
+    if any(v is not None and type(v) is not bool
+           for v in (historical["confirmMask"], identity["confirmMask"])):
+        return False
+    for pitch in (historical["layoutPitchMm"], identity["layoutPitchMm"]):
+        if pitch is not None and (not isinstance(pitch, tuple) or len(pitch) != 2
+                                  or not all(_finite_number(v) and v > 0 for v in pitch)):
+            return False
+    for key in identity.keys() - {"confirmMask", "layoutPitchMm"}:
+        if any(v is not None and not isinstance(v, str)
+               for v in (historical[key], identity[key])):
+            return False
+    return historical == identity
+
+
 def _digital_evidence(selection, context, history):
     """Match explicitly supplied observations to one complete design/editor context."""
     if context is None:
@@ -255,7 +273,7 @@ def _digital_evidence(selection, context, history):
             raise ValueError("Digital observation requires a context record")
         if record.get("status") not in ("accepted", "rejected", "relative", "inconclusive"):
             raise ValueError("Unsupported digital observation status")
-        if (complete and record["context"] == identity
+        if (complete and _matching_identity(record["context"], identity)
                 and record.get("method") in ("editor", "screenshot") and all(
                 _known(record.get(key)) for key in ("observation", "source", "date"))):
             observation = deepcopy(record)
