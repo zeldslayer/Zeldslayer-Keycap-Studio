@@ -139,9 +139,11 @@ class ProfileDimensionsTests(unittest.TestCase):
                              dict(selected, process="shine-through"), dict(selected, profileId="PFF")):
             with self.subTest(selection=inconsistent), self.assertRaises(ValueError):
                 self.manager.evaluate_drawing(inconsistent, drawing)
-        # V2 deliberately does not evaluate even a valid explicit region.
-        with self.assertRaises(NotImplementedError):
-            self.manager.evaluate_drawing(selected, drawing, safe_region=box(0, 0, 6, 6))
+        # V3 supersedes V2's intentional NotImplementedError for a valid explicit region.
+        accepted = self.manager.evaluate_drawing(selected, drawing, safe_region=box(0, 0, 6, 6))
+        self.assertEqual(accepted["containment"], "valid")
+        self.assertEqual(accepted["regionScope"], "experimental")
+        self.assertFalse(accepted["productionAllowed"])
         self.assertIsNone(self.manager.resolve_selection("LP-01")["safeRegionMm"])
 
     def test_T21_historical_provisionals_and_design_values_remain_separate(self):

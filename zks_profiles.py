@@ -133,8 +133,8 @@ class ProfileManager:
         return selection
 
     def evaluate_drawing(self, selection, drawing, *, safe_region=None):
-        """V2: report absent region without evaluating; actual containment is V3."""
-        from zks_geometry import Drawing, GeometryError
+        """Evaluate an admitted Drawing only in a caller-supplied experimental region."""
+        from zks_geometry import Drawing, GeometryError, assess_containment
         from zks_geometry.guard import validate_polygon
 
         if not isinstance(selection, dict) or selection.get("profileId") not in _LOW_PROFILE_COMBINATIONS:
@@ -142,10 +142,27 @@ class ProfileManager:
         family, process, *_ = _LOW_PROFILE_COMBINATIONS[selection["profileId"]]
         if (selection.get("profile"), selection.get("process")) != (family, process):
             raise ValueError("Inconsistent low-profile combination identity")
+        variant, surface = selection.get("variant"), selection.get("surface")
+        if not isinstance(variant, str) or not isinstance(surface, str):
+            raise ValueError("Incomplete variant or surface identity")
+        eligible = variant == "1u-standard" and surface == "top"
+        if selection.get("draftEligible") is not eligible:
+            raise ValueError("Inconsistent low-profile draft eligibility")
         if not isinstance(drawing, Drawing):
             raise GeometryError("An admitted Drawing is required")
-        if safe_region is not None:
+        containment, evaluated_region = None, None
+        if safe_region is None:
+            reason = "region_absent"
+        elif not eligible:
             validate_polygon(safe_region)
-            raise NotImplementedError("Explicit region evaluation is deferred to V3")
-        return {"containment": None, "regionScope": "absent",
+            reason = "selection_ineligible"
+        else:
+            containment = assess_containment(drawing, safe_region)
+            evaluated_region = safe_region
+            reason = None
+        return {"containment": containment,
+                "regionScope": "absent" if safe_region is None else "experimental",
+                "evaluatedRegion": evaluated_region, "evaluationReason": reason,
+                "topologyStatus": drawing.topology_status,
+                "totalBoundMm": drawing.analysis_error.total_bound_mm,
                 "calibrationStatus": "unverified", "productionAllowed": False}
