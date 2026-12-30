@@ -70,6 +70,42 @@ def _layout_pitch(value):
     return _datum(tuple(value), "caller_provided", ("caller",), "keyboard_layout")
 
 
+def _evaluate_placement(drawing, evaluated_region, offsets, allow_reposition, obstacles,
+                        manual_overrides_optical):
+    """Keep placement separate from the original Drawing and its assessment."""
+    from zks_geometry import Offsets, assess_containment, place_from_master, reposition_rectangle
+
+    if offsets is None:
+        offsets = Offsets()
+    if not isinstance(offsets, Offsets):
+        raise ValueError("Offsets must be the existing Guard Offsets value")
+    result = {"inputOffsets": offsets, "manualOverridesOptical": manual_overrides_optical,
+              "status": "not_evaluated",
+              "containment": None, "candidateGeometry": None, "additionalOffsetMm": None}
+    if evaluated_region is None:
+        return result
+    if drawing.topology_status != "polygonal":
+        result["status"] = "uncertain"
+        return result
+    positioned = place_from_master(drawing, offsets, manual_overrides_optical=manual_overrides_optical)
+    if allow_reposition:
+        placement = reposition_rectangle(positioned, evaluated_region, obstacles=obstacles)
+        result["status"] = placement.status
+        if placement.status in ("valid", "repositioned"):
+            containment = assess_containment(placement.geometry, evaluated_region)
+            if containment == "valid":
+                result.update(containment=containment, candidateGeometry=placement.geometry,
+                              additionalOffsetMm=placement.offset_mm)
+            else:
+                result["status"] = "uncertain"
+        return result
+    containment = assess_containment(positioned, evaluated_region)
+    result.update(status=containment, containment=containment)
+    if containment == "valid":
+        result.update(candidateGeometry=positioned, additionalOffsetMm=(0, 0))
+    return result
+
+
 class ProfileManager:
     def __init__(self, historical_profiles):
         self._historical = deepcopy(historical_profiles)
@@ -132,7 +168,8 @@ class ProfileManager:
             selection["variantStatus"] = "not_in_catalogue"
         return selection
 
-    def evaluate_drawing(self, selection, drawing, *, safe_region=None):
+    def evaluate_drawing(self, selection, drawing, *, safe_region=None, offsets=None, allow_reposition=False, obstacles=(),
+                         manual_overrides_optical=False):
         """Evaluate an admitted Drawing only in a caller-supplied experimental region."""
         from zks_geometry import Drawing, GeometryError, assess_containment
         from zks_geometry.guard import validate_polygon
@@ -160,9 +197,20 @@ class ProfileManager:
             containment = assess_containment(drawing, safe_region)
             evaluated_region = safe_region
             reason = None
-        return {"containment": containment,
+        result = {"containment": containment,
                 "regionScope": "absent" if safe_region is None else "experimental",
                 "evaluatedRegion": evaluated_region, "evaluationReason": reason,
                 "topologyStatus": drawing.topology_status,
                 "totalBoundMm": drawing.analysis_error.total_bound_mm,
                 "calibrationStatus": "unverified", "productionAllowed": False}
+        if type(allow_reposition) is not bool:
+            raise ValueError("Explicit boolean reposition authorization required")
+        if type(manual_overrides_optical) is not bool or (manual_overrides_optical and offsets is None):
+            raise ValueError("Manual override requires explicit offsets and boolean policy")
+        obstacles = tuple(obstacles)
+        if obstacles and not allow_reposition:
+            raise ValueError("Obstacles require explicit reposition authorization")
+        if offsets is not None or allow_reposition:
+            result["placement"] = _evaluate_placement(drawing, evaluated_region, offsets,
+                                                      allow_reposition, obstacles, manual_overrides_optical)
+        return result
