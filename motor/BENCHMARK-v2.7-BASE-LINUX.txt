@@ -1,0 +1,6 @@
+Caso | estado análisis | Guard | hojas ref. | vértices análisis | cota total mm | import ms | Guard ms
+base | certified | valid | 131 | 131 | 1/8192 | 46.891 | 11.924
+anisotropica | certified | valid | 35 | 131 | 215681/529208320 | 111.695 | 4.482
+cizalla | certified | valid | 67 | 259 | 128003975474545871/480991477077586739200 | 315.991 | 7.023
+hueco | certified | valid | 39 | 135 | 215681/529208320 | 112.655 | 4.273
+cubica | certified | valid | 106 | 106 | 1396401242117/5629499534213120 | 60.752 | 11.303

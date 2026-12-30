@@ -1,0 +1,2 @@
+# Keep imported baseline bytes unchanged on all platforms.
+* -text
