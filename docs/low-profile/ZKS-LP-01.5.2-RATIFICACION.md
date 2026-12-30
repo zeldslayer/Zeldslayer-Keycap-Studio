@@ -1,0 +1,26 @@
+# ZKS-LP-01.5.2 — Ratificación de estrategia y disposición GH08
+
+Fecha: 2026-12-30 (Lima). **Estrategia ratificada; GH08 pendiente de ejecución y verificación del tag real; 5g.1 no autorizado.** La etapa formaliza el protocolo, no la auditoría matemática. Autoridad del titular: solicitud de LP-01.5.2 con preservación de doce contratos, once reservas y cierre experimental, sin iniciar auditoría ni fusionar PR #4. Decisión explícita posterior por consulta: «A — Mantener GH08 pendiente hasta crear y verificar el tag real (recomendado; sin release)». Se descarta aplicar B (excepción de SHA/manifiesto/CI) en este corte. No confundir decisión sobre disposición con satisfacción material de la puerta.
+
+## Entrada y evidencia
+
+- Repositorio público zeldslayer/Zeldslayer-Keycap-Studio; main idéntico a 5f `06aabe3baf60de4aca23f69ba4714d2d60ad1c9a`; PR #4 abierto, borrador, no fusionado, rama `audit/zks-lp-01.1`, HEAD `474f9bcaa532350ac430c70a55e9827bc5a2a10b`. Diff remoto 5f→HEAD: 22 commits, 49 archivos (48 añadidos, solo workflow previamente modificado +4/-0); ninguna ruta protegida alterada.
+- Cotejo de 10 blobs fuente: 9 exactos y LP-01.2-CIERRE.md conserva diferencia histórica de espacio final (autoridad remota, no modificar). Manifiesto público SHA256 `5914baac0819ed799e8aeb95b85cf0bd667046e9c4995cf32f58f18a6c5d0961`, 79/79 hashes comprobados localmente en este corte. No sustituye al manifiesto privado original de 228 entradas, verificado históricamente antes de publicación selectiva.
+- Cotejo actual de los cuatro logs de [CI base 5f #6](https://github.com/zeldslayer/Zeldslayer-Keycap-Studio/actions/runs/52645728210): 292 regresión, 13 diagnósticos, 29 casos (5+7+17) no temporales, 79 hashes y pip check limpio por job. Cotejo de los cuatro logs de [CI LP-01.5.1 #28](https://github.com/zeldslayer/Zeldslayer-Keycap-Studio/actions/runs/52769746506): mismos controles más 55 PM por job. Todos success. No nueva sonda geométrica ni garantía de latencia.
+- IDs conciliados localmente: 64 trazas únicas de cierre, 12 LP-C, 11 LP-R abiertas, 25 Q, 39 renglones de obligaciones (25 Q + 11 R + 3 contextuales), 10 puertas. No se suman denominadores. Véanse [conciliación](ZKS-LP-01.5.1-CONCILIACION.md), [obligaciones](ZKS-LP-01.5.1-OBLIGACIONES.tsv), [puertas](ZKS-LP-01.5.1-PUERTAS.tsv), [acta formal](ZKS-LP-01.4-CIERRE-FORMAL.md).
+
+## Ratificación de retorno
+
+P05: ratificada la estrategia de rama residual independiente desde el commit 5f, no desde HEAD LP; no se crea todavía ninguna rama ni nuevo issue/PR de auditoría residual. Nombre propuesto para autorización posterior: `audit/zks-v2.7-4b2b5g1`. Separar la eventual integración de Profile Manager, con revalidación de impacto y aprobación posterior. No fusionar #4. P06 sigue no autorizado, incluso tras etiquetar, hasta instrucción separada del titular. P07 formalizado en [PROTOCOLO](ZKS-LP-01.5.2-PROTOCOLO.md), sin ejecutar experimentos. Decisiones administrativas, no nuevos contratos LP.
+
+## GH08 / P04 — decisión A
+
+El [issue #1](https://github.com/zeldslayer/Zeldslayer-Keycap-Studio/issues/1) mantiene sin marcar «Tag the reproducibly validated baseline before opening the next residual geometry-audit task». No existe operación de creación de tag en el conector disponible, `gh auth status` confirma ausencia de sesión autenticada local, y consta en #1 que la UI de tags solo ofreció crear una release (no autorizada). No se ha creado ni verificado etiqueta remota nueva. Se conserva checklist abierto y no se usa SHA como sustitución administrativa. No se intenta crear un ref de rama simulando tag. No ejecutar flujo de autenticación ni pedir credenciales.
+
+Propuesta operacional de nombre (decisión instrumental, no release): `zks-v2.7-5f-validated`, etiqueta anotada apuntando exactamente a 5f. No etiquetar HEAD LP; no mover ni sobrescribir una etiqueta existente. Para efectuarlo, titular con clon Git autenticado debe seguir [GH08](ZKS-LP-01.5.2-GH08.md), comprobar objeto y SHA pelado remoto y aportar resultado. Verificar luego desde acceso remoto autorizado; solo entonces cerrar la puerta material de GH08; no iniciar 5g.1 automáticamente. Si el acceso no permite corroborar, documentar limitación y no presentar como verificación independiente.
+
+## Preservación y salida
+
+Mantener LP-C01–12, LP-R01–11 abiertas, LP-AT01–05, 64 unidades, 70 celdas 28 P/42 B, V1–V5 y correcciones sucesoras; no nueva evidencia externa ni validación física ni comercial. Mantener Q24 parcial, nueve Wayfinder, OAS/KIS v1.3, Unicode, GMK y calibraciones dentro del alcance público autorizado. No cambiar motor, pruebas, dependencias, workflow ni fuentes. No GUI, exportación de producción, release, fusión, cierre #1/#3, inicio de 4B.2c ni cierre general 4B.2b.4/Fase 1. No auditoría externa independiente.
+
+PQA de salida: cuatro documentos nuevos exclusivamente (ratificación, protocolo, GH08, puertas sucesoras); cotejo de delta, filas y blobs; CI automática de regresión documental, resultado a registrar en #1/#3/#4 cuando termine, no se anticipa. **LP-01.5.2: ratificación y protocolo documentales completos, cierre material GH08 bloqueado hasta tag real.** Siguiente acto: LP-01.5.2-GH08-VERIFICACIÓN, sin iniciar 5g.1.

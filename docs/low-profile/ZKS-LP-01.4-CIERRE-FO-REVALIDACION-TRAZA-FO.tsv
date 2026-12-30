@@ -1,0 +1,17 @@
+id	linaje	escenario	resultado_literal	suficiencia	evidencia
+FO-T01	F03/T18/C08,C09	Cinco entradas residual sin v2, mismas 4 mm, fuente de pantalla/ampliación/DPI	PASS	PASS alcance ratificado	5 negativos originales y sucesora 62/62
+FO-T02	F03/T18	Artefacto v2 6 mm, 180 px, objetivo 120 px, m4	PASS	PASS alcance ratificado	artefacto positivo v2 y 80/80 matriz adicional
+FO-T03	F03/T18	Lectura editor v2 campo width, valor 4, m4, editor y screenshot	PASS	PASS alcance ratificado	editor/screenshot, cinco combinaciones
+FO-T04	F03/T18	Mismo artefacto m5, lectura 6 m4, misma etiqueta kind	PASS	PASS alcance ratificado	inconsistencia decimal conservadora, ambos métodos
+FO-T05	F03/T18	Campo requerido ausente, tipo incompatible, versión bool/otra, unidad px, extra/mezcla de clases	PASS	PASS alcance ratificado	esquema cerrado, campos/tipos, prueba NumPy preexistente
+FO-T06	F03/T18	referenceLengthMm/refSpan 0, negativos, inf/NaN, bool/string, numéricos extremos; target/lectura 0 o firmado consistente	PASS	PASS alcance ratificado	signos, cero, overflow de producto, sin floats no finitos
+FO-T07	F03/T18	observationSource no coincide literal con record.source o ID faltante/desconocido	PASS	PASS alcance ratificado	fuente literal discordante, IDs desconocidos
+FO-T08	F03/T18	m omitido/null; m no finito/bool/cadena; lectura válida no implica m	PASS	PASS alcance ratificado	m ausente/null no inferida, historial literal
+FO-T09	F03/T18/C09	Legacy 2 positivos sin v2; negativa contextual y mezcla/reordenación estados	PASS	PASS alcance ratificado	60/62 legado esperado; 62/62 sucesora; estados y contexto
+FO-T10	F03/T17,T19	cambiar identidad, reevaluar Drawing; estado digital falsificado, región valid/outside	PASS	PARCIAL contextual	escenario literal pasa; 5 contraejemplos identidad tipada FO-RV01 (T17), no suficiencia global
+FO-T11	O01/T03	variant=None y surface=None por separado; región explícita válida	PASS	PASS alcance ratificado	null individual y simultáneo, no Guard/candidato
+FO-T12	O01/T03	variant=2/list y surface=2, tipos inválidos adicionales por ambas operaciones	PASS	PASS alcance ratificado	ValueError con campo de ambas operaciones
+FO-T13	O01/T03	variante/superficie vacías/blancos; identificador no catalogado no vacío	PASS	PASS alcance ratificado	vacíos/blancos y no catalogados, sin fallback
+FO-T14	O01/T03,T19	omisión resolve vs null explícito; clave faltante en evaluate o draftEligible adulterado	PASS	PASS alcance ratificado	omisión vs null, claves faltantes, draftEligible manipulado
+FO-T15	O01/T03,T20	variante o superficie null, región inválida	PASS	PASS alcance ratificado	región inválida se rechaza incluso con ejes nulos
+FO-T16	T23	39 pruebas preexistentes (fixtures enriquecidos solo cuando expresan mm), sondas original y sucesora, 292/13/29/79 y 4 CI	PASS	PASS alcance ratificado	47/292/13/29/79 y CI #21 4/4; sondas separadas

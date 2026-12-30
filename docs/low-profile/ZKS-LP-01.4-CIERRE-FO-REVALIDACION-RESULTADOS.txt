@@ -1,0 +1,9 @@
+FAIL | T17-identity | confirmMask=1 | (('unverified', None), ('unverified', None)) | (('accepted', -0.1), ('accepted', -0.1))
+FAIL | T17-identity | confirmMask=1.0 | (('unverified', None), ('unverified', None)) | (('accepted', -0.1), ('accepted', -0.1))
+FAIL | T17-identity | layoutPitchMm=(True, 17) | (('unverified', None), ('unverified', None)) | (('accepted', -0.1), ('accepted', -0.1))
+FAIL | T17-identity | dye-sub confirmMask=0 | (('unverified', None), ('unverified', None)) | (('accepted', -0.1), ('accepted', -0.1))
+FAIL | T17-identity | dye-sub confirmMask=0.0 | (('unverified', None), ('unverified', None)) | (('accepted', -0.1), ('accepted', -0.1))
+FO-O01 PASS 4 FAIL 0 TOTAL 4
+FO-metric PASS 80 FAIL 0 TOTAL 80
+T17-identity PASS 5 FAIL 5 TOTAL 10
+TOTAL 94 PASS 89 FAIL 5
