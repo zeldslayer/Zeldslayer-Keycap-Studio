@@ -52,7 +52,7 @@ jobs:
           python -m pip install --upgrade --only-binary=:all: shapely numpy defusedxml pytest
       - name: Run regression, diagnostics and benchmarks
         run: python ci/run_audit.py
-      - name: Run Profile Manager V1–V4 acceptance tests (separate from 5f)
+      - name: Run Profile Manager V1–V5 acceptance tests (separate from 5f)
         env:
           PYTHONPATH: motor
         run: python -m unittest discover -s profile_tests -v

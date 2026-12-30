@@ -1,5 +1,6 @@
 """Profile Manager — S-P, independent of the geometry engine."""
 from copy import deepcopy
+from hashlib import sha256
 import math
 
 
@@ -106,6 +107,96 @@ def _evaluate_placement(drawing, evaluated_region, offsets, allow_reposition, ob
     return result
 
 
+def _resolve_optical(process, optical):
+    """Record caller intent, never transform or validate optical artwork."""
+    if not isinstance(optical, dict) or set(optical) - {"sourceSvg", "intent", "confirmMask", "led", "polarity"}:
+        raise ValueError("Invalid optical design metadata")
+    source, intent = optical.get("sourceSvg"), optical.get("intent")
+    if not isinstance(source, str) or not source.strip() or intent not in ("monochrome", "multicolor"):
+        raise ValueError("Explicit source SVG and design intent required")
+    confirm = optical.get("confirmMask", False)
+    mode = {"dye-sub": "opaque_art", "laser-opaque": "opaque_mask",
+            "shine-through": "transmissive_mask"}[process]
+    if type(confirm) is not bool or (confirm and (intent != "monochrome" or mode == "opaque_art")):
+        raise ValueError("Mask confirmation requires an explicit monochrome mask intention")
+    led, polarity = optical.get("led"), optical.get("polarity")
+    if led not in (None, "north", "south", "neutral", "manual"):
+        raise ValueError("Unknown LED position")
+    if polarity not in (None, "positive", "negative"):
+        raise ValueError("Unknown mask polarity")
+    return {"sourceSvg": source, "intent": intent, "mode": mode, "confirmMask": confirm,
+            "led": led, "polarity": polarity, "lightDistribution": None,
+            "polarityStatus": "unverified" if polarity is None else "caller_provided",
+            "maskDecisionRequired": mode != "opaque_art" and not confirm,
+            "localMulticolorRender": False}
+
+
+_CONTEXT_FIELDS = ("provider", "channel", "material", "mold", "revision",
+                   "editor", "editorVersion", "editorConfiguration")
+
+
+def _known(value):
+    return (isinstance(value, str) and bool(value.strip())
+            and value.strip().lower() not in ("unknown", "unverified", "not_confirmed", "n/a", "null"))
+
+
+def _metric_reference(value):
+    return (isinstance(value, dict) and value.get("unit") == "mm"
+            and _known(value.get("reference")) and type(value.get("length")) in (int, float)
+            and math.isfinite(value["length"]) and value["length"] > 0)
+
+
+def _digital_evidence(selection, context, history):
+    """Match explicitly supplied observations to one complete design/editor context."""
+    if context is None:
+        context = {}
+    if not isinstance(context, dict) or set(context) - set(_CONTEXT_FIELDS):
+        raise ValueError("Invalid evidence context")
+    if any(v is not None and not isinstance(v, str) for v in context.values()):
+        raise ValueError("Evidence context identifiers must be strings or null")
+    optical = selection.get("optical", {})
+    source = optical.get("sourceSvg")
+    identity = {key: context.get(key) for key in _CONTEXT_FIELDS}
+    identity.update({key: selection[key] for key in ("profileId", "profile", "process", "variant", "surface")})
+    identity.update(orientation=selection["physicalOrientation"]["value"],
+                    layoutPitchMm=selection["layoutPitchMm"]["value"],
+                    sourceSha256=sha256(source.encode("utf-8")).hexdigest() if source is not None else None,
+                    **{key: optical.get(key) for key in ("led", "polarity", "intent", "confirmMask")})
+    required = (*_CONTEXT_FIELDS, "profileId", "profile", "process", "variant", "surface",
+                "orientation", "sourceSha256", "intent")
+    if selection["process"] != "dye-sub":
+        required += ("polarity",)
+    if selection["process"] == "shine-through":
+        required += ("led",)
+    complete = (selection["variant"] in _FAMILY_VARIANTS[selection["profile"]]
+                and all(_known(identity[key]) for key in required))
+    records = deepcopy(list(history))
+    applicable = []
+    for record in records:
+        if not isinstance(record, dict) or not isinstance(record.get("context"), dict):
+            raise ValueError("Digital observation requires a context record")
+        if record.get("status") not in ("accepted", "rejected", "relative", "inconclusive"):
+            raise ValueError("Unsupported digital observation status")
+        if (complete and record["context"] == identity
+                and record.get("method") in ("editor", "screenshot") and all(
+                _known(record.get(key)) for key in ("observation", "source", "date"))):
+            observation = deepcopy(record)
+            metric = _metric_reference(record.get("scaleReference"))
+            if record["method"] == "screenshot" and not metric:
+                if observation["status"] == "accepted":
+                    observation["status"] = "relative"
+                observation["measurementMm"] = None
+            if "measurementMm" in observation:
+                measurement = observation["measurementMm"]
+                if not metric or type(measurement) not in (int, float) or not math.isfinite(measurement):
+                    observation["measurementMm"] = None
+            applicable.append(observation)
+    statuses = {record["status"] for record in applicable}
+    status = next(iter(statuses)) if len(statuses) == 1 else "inconclusive" if statuses else "unverified"
+    return {"context": identity, "history": records, "applicable": applicable,
+            "status": status, "scope": "caller_digital_observation"}
+
+
 class ProfileManager:
     def __init__(self, historical_profiles):
         self._historical = deepcopy(historical_profiles)
@@ -147,7 +238,8 @@ class ProfileManager:
             }
         return catalog
 
-    def resolve_selection(self, profile_id, *, variant="1u-standard", surface="top", layout_pitch_mm=None, physical_orientation=None):
+    def resolve_selection(self, profile_id, *, variant="1u-standard", surface="top", layout_pitch_mm=None, physical_orientation=None, optical=None, evidence_context=None,
+                          evidence_history=()):
         """Resolve a low-profile combination; other requests remain ineligible."""
         if profile_id not in _LOW_PROFILE_COMBINATIONS:
             raise KeyError(profile_id)
@@ -166,6 +258,10 @@ class ProfileManager:
             selection["variantStatus"] = "informational"
         else:
             selection["variantStatus"] = "not_in_catalogue"
+        if optical is not None:
+            selection["optical"] = _resolve_optical(selection["process"], optical)
+        if evidence_context is not None or evidence_history:
+            selection["digitalEvidence"] = _digital_evidence(selection, evidence_context, evidence_history)
         return selection
 
     def evaluate_drawing(self, selection, drawing, *, safe_region=None, offsets=None, allow_reposition=False, obstacles=(),
@@ -187,6 +283,12 @@ class ProfileManager:
             raise ValueError("Inconsistent low-profile draft eligibility")
         if not isinstance(drawing, Drawing):
             raise GeometryError("An admitted Drawing is required")
+        optical = selection.get("optical")
+        if optical is not None:
+            optical = _resolve_optical(process, {key: optical.get(key) for key in
+                ("sourceSvg", "intent", "confirmMask", "led", "polarity")})
+            if optical["sourceSvg"] != drawing.original_svg or optical["intent"] != "monochrome":
+                raise ValueError("Drawing must correspond to the explicitly selected monochrome source")
         containment, evaluated_region = None, None
         if safe_region is None:
             reason = "region_absent"
@@ -203,6 +305,16 @@ class ProfileManager:
                 "topologyStatus": drawing.topology_status,
                 "totalBoundMm": drawing.analysis_error.total_bound_mm,
                 "calibrationStatus": "unverified", "productionAllowed": False}
+        if optical is not None or "digitalEvidence" in selection:
+            # Recompute observation applicability, not from the mutable output status.
+            result["evidence"] = deepcopy(self.catalog()[selection["profileId"]]["evidence"])
+            if optical is not None:
+                result["optical"] = optical
+            if "digitalEvidence" in selection:
+                digital = selection["digitalEvidence"]
+                context = {key: digital["context"].get(key) for key in _CONTEXT_FIELDS}
+                result["digitalEvidence"] = _digital_evidence(
+                    dict(selection, optical=optical or {}), context, digital["history"])
         if type(allow_reposition) is not bool:
             raise ValueError("Explicit boolean reposition authorization required")
         if type(manual_overrides_optical) is not bool or (manual_overrides_optical and offsets is None):
