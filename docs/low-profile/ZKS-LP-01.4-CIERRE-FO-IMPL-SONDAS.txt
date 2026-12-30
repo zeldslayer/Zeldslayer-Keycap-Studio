@@ -1,0 +1,8 @@
+O01 | variant | None | PASS
+O01 | variant | 2 | PASS
+O01 | variant | [] | PASS
+O01 | surface | None | PASS
+O01 | surface | 2 | PASS
+O01 TOTAL 5 PASS 5
+PROBE COUNTS {('F01', True): 13, ('F02', True): 20, ('F03', True): 14, ('history', True): 14, ('integration', True): 1}
+TOTAL 62 PASS 62 FAIL 0

@@ -132,7 +132,13 @@ class ProfileClosureTests(unittest.TestCase):
                 self.assertEqual(result["history"], [record])
         for kind, reference in (("metric_artifact", "synthetic ruler"),
                                 ("editor_dimension", "synthetic editor millimetre readout")):
-            scale = dict(unit="mm", length=6, reference=reference, kind=kind)
+            scale = dict(schemaVersion=2, unit="mm", reference=reference, kind=kind,
+                         observationSource=self.history[0]["source"], targetId="art-width")
+            if kind == "metric_artifact":
+                scale.update(artifactId="ruler-01", featureId="span-6mm", referenceLengthMm=6,
+                             referenceSpanPx=180, targetSpanPx=120)
+            else:
+                scale.update(editorFieldId="reported-width-mm", reportedValueMm=4)
             record = dict(self.history[0], method="screenshot", scaleReference=scale, measurementMm=4)
             selected = self.resolve(evidence_history=[record])
             self.assertEqual(selected["digitalEvidence"]["status"], "accepted")
@@ -215,8 +221,11 @@ class ProfileClosureTests(unittest.TestCase):
                     self.assertIsNone(result["applicable"][0]["measurementMm"])
                     self.assertEqual(result["history"], [record])
         record = dict(self.history[0], method="screenshot", measurementMm=4,
-                      observation="zoom 200%", scaleReference=dict(unit="mm", length=6,
-                      reference="CAL-01 reference ruler", kind="metric_artifact"))
+                      observation="zoom 200%", scaleReference=dict(schemaVersion=2, unit="mm",
+                      reference="CAL-01 reference ruler", kind="metric_artifact",
+                      observationSource=self.history[0]["source"], targetId="art-width",
+                      artifactId="ruler-01", featureId="span-6mm", referenceLengthMm=6,
+                      referenceSpanPx=180, targetSpanPx=120))
         result = self.resolve(evidence_history=[record])["digitalEvidence"]
         self.assertEqual(result["status"], "accepted")
         self.assertEqual(result["applicable"][0]["measurementMm"], 4)

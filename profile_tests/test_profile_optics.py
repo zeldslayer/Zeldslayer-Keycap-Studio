@@ -222,7 +222,9 @@ class ProfileOpticsTests(unittest.TestCase):
                 self.assertIsNone(observed["applicable"][0]["measurementMm"])
                 self.assertEqual(observed["history"][0]["scaleReference"], scale)
         # Explicit caller reference, not an independently verified scale or fabrication tolerance.
-        metric = {"unit": "mm", "length": 6, "reference": "synthetic ruler",
-                  "kind": "metric_artifact"}
+        metric = dict(schemaVersion=2, unit="mm", reference="synthetic ruler",
+                      kind="metric_artifact", observationSource=history[0]["source"],
+                      targetId="art-width", artifactId="ruler-01", featureId="span-6mm",
+                      referenceLengthMm=6, referenceSpanPx=180, targetSpanPx=120)
         self.assertEqual(observe(metric)["applicable"][0]["measurementMm"], 4)
         self.assertIsNone(observe(metric, float("inf"))["applicable"][0]["measurementMm"])

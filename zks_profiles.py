@@ -1,8 +1,8 @@
 """Profile Manager — S-P, independent of the geometry engine."""
 from copy import deepcopy
 from hashlib import sha256
+from fractions import Fraction
 import math
-import re
 import unicodedata
 
 
@@ -172,19 +172,50 @@ def _selected_marking_method(value):
                   ("caller",) if known else (), "selected_context")
 
 
-def _metric_reference(value):
-    if (not isinstance(value, dict) or value.get("unit") != "mm"
-            or value.get("kind") not in ("metric_artifact", "editor_dimension")
-            or not _known(value.get("reference"))
-            or type(value.get("length")) not in (int, float)):
+def _finite_number(value):
+    if type(value) not in (int, float):
         return False
-    reference = "".join(c for c in unicodedata.normalize("NFKD", value["reference"].casefold())
-                        if not unicodedata.combining(c))
-    # A typed declaration is still not an authenticated measurement.
-    if re.search(r"zoom|%|\b(?:px|pixels?|pixeles?|percent|per cent|por ciento|magnification|magnified|"
-                 r"magnificacion|ampliacion|aumento|screen scale|escala de pantalla|svg nominal|nominal svg)\b|\d\s*px\b", reference):
+    try:
+        return math.isfinite(value)
+    except OverflowError:
         return False
-    return math.isfinite(value["length"]) and value["length"] > 0
+
+
+def _metric_reference(value, source, measurement):
+    """Check declared v2 provenance and arithmetic, never authenticate or infer a measure."""
+    common = {"schemaVersion", "kind", "unit", "observationSource", "targetId"}
+    if (not isinstance(value, dict) or type(value.get("schemaVersion")) is not int
+            or value["schemaVersion"] != 2 or not isinstance(value.get("unit"), str)
+            or value["unit"] != "mm" or not isinstance(value.get("kind"), str)
+            or not _known(value.get("observationSource")) or value["observationSource"] != source
+            or not _known(value.get("targetId"))
+            or (value.get("reference") is not None and not isinstance(value["reference"], str))):
+        return False
+    kind = value.get("kind")
+    if kind == "metric_artifact":
+        ids = {"artifactId", "featureId"}
+        numbers = {"referenceLengthMm", "referenceSpanPx", "targetSpanPx"}
+    elif kind == "editor_dimension":
+        ids = {"editorFieldId"}
+        numbers = {"reportedValueMm"}
+    else:
+        return False
+    required = common | ids | numbers
+    if (not required <= value.keys() or value.keys() - required - {"reference"}
+            or not all(_known(value[key]) for key in ids)
+            or not all(_finite_number(value[key]) for key in numbers)
+            or (measurement is not None and not _finite_number(measurement))):
+        return False
+    if kind == "metric_artifact" and (value["referenceLengthMm"] <= 0 or value["referenceSpanPx"] <= 0):
+        return False
+    if measurement is None:
+        return True
+    # Exact consistency for the available decimal representations, not binary multiplication.
+    m = Fraction(str(measurement))
+    if kind == "editor_dimension":
+        return m == Fraction(str(value["reportedValueMm"]))
+    return (m * Fraction(str(value["referenceSpanPx"]))
+            == Fraction(str(value["targetSpanPx"])) * Fraction(str(value["referenceLengthMm"])))
 
 
 def _digital_evidence(selection, context, history):
@@ -228,20 +259,27 @@ def _digital_evidence(selection, context, history):
                 and record.get("method") in ("editor", "screenshot") and all(
                 _known(record.get(key)) for key in ("observation", "source", "date"))):
             observation = deepcopy(record)
-            metric = _metric_reference(record.get("scaleReference"))
+            metric = _metric_reference(record.get("scaleReference"), record["source"],
+                                       record.get("measurementMm"))
+            if record["method"] == "screenshot":
+                observation.setdefault("measurementMm", None)
             if record["method"] == "screenshot" and not metric:
                 if observation["status"] == "accepted":
                     observation["status"] = "relative"
                 observation["measurementMm"] = None
-            if "measurementMm" in observation:
-                measurement = observation["measurementMm"]
-                if not metric or type(measurement) not in (int, float) or not math.isfinite(measurement):
-                    observation["measurementMm"] = None
+            if "measurementMm" in observation and not metric:
+                observation["measurementMm"] = None
             applicable.append(observation)
     statuses = {record["status"] for record in applicable}
     status = next(iter(statuses)) if len(statuses) == 1 else "inconclusive" if statuses else "unverified"
     return {"context": identity, "history": records, "applicable": applicable,
             "status": status, "scope": "caller_digital_observation"}
+
+
+def _selection_identifier(value, field):
+    if value is not None and (not isinstance(value, str) or not value.strip()):
+        raise ValueError(f"Invalid {field}: expected nonempty string or null")
+    return value
 
 
 class ProfileManager:
@@ -294,6 +332,8 @@ class ProfileManager:
         """Resolve a low-profile combination; other requests remain ineligible."""
         if profile_id not in _LOW_PROFILE_COMBINATIONS:
             raise KeyError(profile_id)
+        variant = _selection_identifier(variant, "variant")
+        surface = _selection_identifier(surface, "surface")
         selection = self.catalog()[profile_id]
         selection.update(profileId=profile_id, variant=variant, surface=surface,
                          layoutPitchMm=_layout_pitch(layout_pitch_mm),
@@ -328,9 +368,11 @@ class ProfileManager:
         family, process, *_ = _LOW_PROFILE_COMBINATIONS[selection["profileId"]]
         if (selection.get("profile"), selection.get("process")) != (family, process):
             raise ValueError("Inconsistent low-profile combination identity")
-        variant, surface = selection.get("variant"), selection.get("surface")
-        if not isinstance(variant, str) or not isinstance(surface, str):
-            raise ValueError("Incomplete variant or surface identity")
+        for field in ("variant", "surface"):
+            if field not in selection:
+                raise ValueError(f"Missing {field} identity")
+        variant = _selection_identifier(selection["variant"], "variant")
+        surface = _selection_identifier(selection["surface"], "surface")
         eligible = variant == "1u-standard" and surface == "top"
         if selection.get("draftEligible") is not eligible:
             raise ValueError("Inconsistent low-profile draft eligibility")
