@@ -1,0 +1,12 @@
+O01 | variant | None | not_in_catalogue | ValueError: Incomplete variant or surface identity
+O01 | variant | 2 | not_in_catalogue | ValueError: Incomplete variant or surface identity
+O01 | variant | [] | TypeError: unhashable type: 'list' | not reached
+O01 | surface | None | informational | ValueError: Incomplete variant or surface identity
+O01 | surface | 2 | informational | ValueError: Incomplete variant or surface identity
+PROBE COUNTS {('F01', True): 13, ('F02', True): 20, ('F03', True): 9, ('history', True): 14, ('F03', False): 5, ('integration', True): 1}
+FAIL | F03 | editor_dimension/screen/4 | ('relative', None) | ('accepted', 4)
+FAIL | F03 | editor_dimension/pantalla/4 | ('relative', None) | ('accepted', 4)
+FAIL | F03 | editor_dimension/screen width/4 | ('relative', None) | ('accepted', 4)
+FAIL | F03 | editor_dimension/2x/4 | ('relative', None) | ('accepted', 4)
+FAIL | F03 | metric_artifact/DPI 96/4 | ('relative', None) | ('accepted', 4)
+TOTAL 62 PASS 57 FAIL 5
