@@ -13,3 +13,5 @@ Historical evidence: 292 ordinary tests and 13 diagnostic tests passed on Linux 
 The current-stable lane uses the latest stable Python 3.15 patch selected by setup-python and latest compatible stable releases of Shapely, NumPy, defusedxml and pytest. It records versions and pip freeze. The original pinned requirements remain unchanged. The benchmark comparison is exact for all non-timing columns; differences are reported rather than waived. Source code and prior tests are unchanged. No new geometric functionality, GUI, production export, final certification or independent external audit.
 
 GH08 / 4B.2b.5g.1 remains pending until review of actual CI results.
+
+CI infrastructure correction: the original Ubuntu 26.04 runner lacks Python 3.13.5 in setup-python; historical Linux uses Ubuntu 24.04 to preserve the exact interpreter, while current Linux continues to use ubuntu-latest. No historical version is silently substituted.
