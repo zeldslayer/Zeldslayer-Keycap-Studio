@@ -1,0 +1,18 @@
+Caso | referencia | estado análisis | Guard | cota total mm | import ms | Guard ms
+semielipse | ArcCapCertificate | unverified | valid | None | 5.207 | 5.332
+radios_corregidos | ArcCapCertificate | unverified | valid | None | 2.961 | 3.075
+arco_mayor | ArcCapCertificate | unverified | outside | None | 3.154 | 2.023
+centro_irracional | ArcCapCertificate | unverified | valid | None | 2.495 | 5.757
+rot30_valid | ArcCapCertificate | unverified | valid | None | 5.193 | 6.666
+rot30_tangencia | ArcCapCertificate | unverified | uncertain | None | 4.802 | 7.682
+rot30_outside | ArcCapCertificate | unverified | outside | None | 4.192 | 8.070
+rotacion_afin | ArcCapCertificate | unverified | valid | None | 7.931 | 5.963
+dos_arcos_complementarios | ArcPairCertificate | unverified | valid | None | 6.279 | 8.092
+cuatro_arcos | ArcRingCertificate | unverified | valid | None | 10.348 | 1.989
+circulo_rotaciones_internas | ArcRingCertificate | unverified | valid | None | 10.219 | 2.962
+elipse_ejes_irracionales | ArcRingCertificate | unverified | valid | None | 14.338 | 3.867
+elipses_casi_iguales | NoneType | unverified | uncertain | None | 8.374 | 0.099
+cuadratica30 | ArcRingCertificate | unverified | valid | None | 10.680 | 2.719
+cuadratica30_outside | ArcRingCertificate | unverified | outside | None | 9.185 | 2.105
+cuadratica60 | ArcRingCertificate | unverified | valid | None | 10.509 | 1.804
+cuadratica_casi_igual | NoneType | unverified | uncertain | None | 4.807 | 0.104

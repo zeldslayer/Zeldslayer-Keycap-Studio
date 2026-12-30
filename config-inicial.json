@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "name": "Zeldslayer Key Studio",
+  "unit": "mm",
+  "iconMaster": {
+    "widthMm": 6,
+    "heightMm": 6,
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "nominalArtBox": [
+      2,
+      2,
+      20,
+      20
+    ]
+  },
+  "sizes": {
+    "S": {
+      "capHeightMm": 2.5,
+      "iconCanvasMm": 4
+    },
+    "M": {
+      "capHeightMm": 3.5,
+      "iconCanvasMm": 6
+    },
+    "L": {
+      "capHeightMm": 5,
+      "iconCanvasMm": 8
+    }
+  },
+  "weightsMm": {
+    "Thin": 0.2,
+    "Light": 0.3,
+    "Regular": 0.4,
+    "Medium": 0.5,
+    "Bold": 0.6
+  },
+  "provisional": {
+    "testAreaMm": [
+      12,
+      12
+    ],
+    "marginMm": 0.5,
+    "geometryToleranceMm": 0.001,
+    "weightRatios": {
+      "primary": 1.1,
+      "secondary": 0.85,
+      "icon": 1,
+      "modifier": 1
+    }
+  },
+  "profiles": {
+    "yuzu-cherry": {
+      "manufacturer": "yuzu",
+      "profile": "cherry",
+      "surface": "top",
+      "calibrationStatus": "unverified",
+      "drawingAreaMm": null,
+      "minStrokeMm": null,
+      "minGapMm": null
+    },
+    "yuzu-kam": {
+      "manufacturer": "yuzu",
+      "profile": "kam",
+      "surface": "top",
+      "calibrationStatus": "unverified",
+      "drawingAreaMm": null,
+      "minStrokeMm": null,
+      "minGapMm": null
+    },
+    "yuzu-pbs": {
+      "manufacturer": "yuzu",
+      "profile": "pbs",
+      "surface": "top",
+      "calibrationStatus": "unverified",
+      "drawingAreaMm": null,
+      "minStrokeMm": null,
+      "minGapMm": null
+    },
+    "fkcaps-cherry": {
+      "manufacturer": "fkcaps",
+      "profile": "cherry",
+      "surface": "top",
+      "calibrationStatus": "unverified",
+      "drawingAreaMm": null,
+      "minStrokeMm": null,
+      "minGapMm": null
+    },
+    "fkcaps-xda": {
+      "manufacturer": "fkcaps",
+      "profile": "xda",
+      "surface": "top",
+      "calibrationStatus": "unverified",
+      "drawingAreaMm": null,
+      "minStrokeMm": null,
+      "minGapMm": null
+    }
+  }
+}

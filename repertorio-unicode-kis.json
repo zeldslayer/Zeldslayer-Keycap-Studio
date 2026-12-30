@@ -1,0 +1,1154 @@
+[
+  {
+    "symbol": "✲",
+    "codepoints": "U+2732",
+    "unicode_name": "OPEN CENTRE ASTERISK",
+    "function_candidate": "Asterisco abierto; candidato a función personalizada",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎈",
+    "codepoints": "U+2388",
+    "unicode_name": "HELM SYMBOL",
+    "function_candidate": "Control",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎇",
+    "codepoints": "U+2387",
+    "unicode_name": "ALTERNATIVE KEY SYMBOL",
+    "function_candidate": "Alt / tecla alternativa",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇞",
+    "codepoints": "U+21DE",
+    "unicode_name": "UPWARDS ARROW WITH DOUBLE STROKE",
+    "function_candidate": "Page Up",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇟",
+    "codepoints": "U+21DF",
+    "unicode_name": "DOWNWARDS ARROW WITH DOUBLE STROKE",
+    "function_candidate": "Page Down",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↹",
+    "codepoints": "U+21B9",
+    "unicode_name": "LEFTWARDS ARROW TO BAR OVER RIGHTWARDS ARROW TO BAR",
+    "function_candidate": "Tab / Shift+Tab",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇆",
+    "codepoints": "U+21C6",
+    "unicode_name": "LEFTWARDS ARROW OVER RIGHTWARDS ARROW",
+    "function_candidate": "Intercambio o navegación bidireccional",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "•",
+    "codepoints": "U+2022",
+    "unicode_name": "BULLET",
+    "function_candidate": "Viñeta; posible marcador funcional",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "🄰",
+    "codepoints": "U+1F130",
+    "unicode_name": "SQUARED LATIN CAPITAL LETTER A",
+    "function_candidate": "A en recuadro; candidato Caps Lock/estado",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "🅰",
+    "codepoints": "U+1F170",
+    "unicode_name": "NEGATIVE SQUARED LATIN CAPITAL LETTER A",
+    "function_candidate": "A en recuadro negativo; candidato Caps Lock/estado",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇪",
+    "codepoints": "U+21EA",
+    "unicode_name": "UPWARDS WHITE ARROW FROM BAR",
+    "function_candidate": "Caps Lock",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇧",
+    "codepoints": "U+21E7",
+    "unicode_name": "UPWARDS WHITE ARROW",
+    "function_candidate": "Shift / selección nivel 2",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇫",
+    "codepoints": "U+21EB",
+    "unicode_name": "UPWARDS WHITE ARROW ON PEDESTAL",
+    "function_candidate": "Bloqueo nivel 2",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇬",
+    "codepoints": "U+21EC",
+    "unicode_name": "UPWARDS WHITE ARROW ON PEDESTAL WITH HORIZONTAL BAR",
+    "function_candidate": "Caps Lock",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇭",
+    "codepoints": "U+21ED",
+    "unicode_name": "UPWARDS WHITE ARROW ON PEDESTAL WITH VERTICAL BAR",
+    "function_candidate": "Num Lock",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇮",
+    "codepoints": "U+21EE",
+    "unicode_name": "UPWARDS WHITE DOUBLE ARROW",
+    "function_candidate": "Selección nivel 3 (posible AltGr según mapa)",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇯",
+    "codepoints": "U+21EF",
+    "unicode_name": "UPWARDS WHITE DOUBLE ARROW ON PEDESTAL",
+    "function_candidate": "Bloqueo nivel 3",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⮸",
+    "codepoints": "U+2BB8",
+    "unicode_name": "UPWARDS WHITE ARROW FROM BAR WITH HORIZONTAL BAR",
+    "function_candidate": "Caps Lock",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⮹",
+    "codepoints": "U+2BB9",
+    "unicode_name": "UP ARROWHEAD IN A RECTANGLE BOX",
+    "function_candidate": "Escape",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⌤",
+    "codepoints": "U+2324",
+    "unicode_name": "UP ARROWHEAD BETWEEN TWO HORIZONTAL BARS",
+    "function_candidate": "Enter",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↖",
+    "codepoints": "U+2196",
+    "unicode_name": "NORTH WEST ARROW",
+    "function_candidate": "Noroeste; candidato Home",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↘",
+    "codepoints": "U+2198",
+    "unicode_name": "SOUTH EAST ARROW",
+    "function_candidate": "Sureste; candidato End",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⌦",
+    "codepoints": "U+2326",
+    "unicode_name": "ERASE TO THE RIGHT",
+    "function_candidate": "Delete hacia la derecha",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎋",
+    "codepoints": "U+238B",
+    "unicode_name": "BROKEN CIRCLE WITH NORTHWEST ARROW",
+    "function_candidate": "Escape",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⤒",
+    "codepoints": "U+2912",
+    "unicode_name": "UPWARDS ARROW TO BAR",
+    "function_candidate": "Flecha arriba con tope; candidato inicio/límite",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⤓",
+    "codepoints": "U+2913",
+    "unicode_name": "DOWNWARDS ARROW TO BAR",
+    "function_candidate": "Flecha abajo con tope; candidato fin/límite",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "▤",
+    "codepoints": "U+25A4",
+    "unicode_name": "SQUARE WITH HORIZONTAL FILL",
+    "function_candidate": "Cuadrado con relleno horizontal; candidato menú/lista",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "☰",
+    "codepoints": "U+2630",
+    "unicode_name": "TRIGRAM FOR HEAVEN",
+    "function_candidate": "Trigrama; candidato menú",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "«",
+    "codepoints": "U+00AB",
+    "unicode_name": "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+    "function_candidate": "Comilla angular izquierda; candidato navegación anterior",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "»",
+    "codepoints": "U+00BB",
+    "unicode_name": "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK",
+    "function_candidate": "Comilla angular derecha; candidato navegación siguiente",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "←",
+    "codepoints": "U+2190",
+    "unicode_name": "LEFTWARDS ARROW",
+    "function_candidate": "Flecha izquierda",
+    "status": "direccional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "→",
+    "codepoints": "U+2192",
+    "unicode_name": "RIGHTWARDS ARROW",
+    "function_candidate": "Flecha derecha",
+    "status": "direccional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↑",
+    "codepoints": "U+2191",
+    "unicode_name": "UPWARDS ARROW",
+    "function_candidate": "Flecha arriba",
+    "status": "direccional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↓",
+    "codepoints": "U+2193",
+    "unicode_name": "DOWNWARDS ARROW",
+    "function_candidate": "Flecha abajo",
+    "status": "direccional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↩︎",
+    "codepoints": "U+21A9 U+FE0E",
+    "unicode_name": "LEFTWARDS ARROW WITH HOOK",
+    "function_candidate": "Retorno/retroceso candidato; conservar VS15",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇩",
+    "codepoints": "U+21E9",
+    "unicode_name": "DOWNWARDS WHITE ARROW",
+    "function_candidate": "Flecha hueca inferior; candidato Caps Lock solo en contexto GMK",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇱",
+    "codepoints": "U+21F1",
+    "unicode_name": "NORTH WEST ARROW TO CORNER",
+    "function_candidate": "Home",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⇲",
+    "codepoints": "U+21F2",
+    "unicode_name": "SOUTH EAST ARROW TO CORNER",
+    "function_candidate": "End",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↸",
+    "codepoints": "U+21B8",
+    "unicode_name": "NORTH WEST ARROW TO LONG BAR",
+    "function_candidate": "Home",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⏎",
+    "codepoints": "U+23CE",
+    "unicode_name": "RETURN SYMBOL",
+    "function_candidate": "Return",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "↲",
+    "codepoints": "U+21B2",
+    "unicode_name": "DOWNWARDS ARROW WITH TIP LEFTWARDS",
+    "function_candidate": "Retorno candidato",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⮐",
+    "codepoints": "U+2B90",
+    "unicode_name": "RETURN LEFT",
+    "function_candidate": "Return izquierdo",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⌧",
+    "codepoints": "U+2327",
+    "unicode_name": "X IN A RECTANGLE BOX",
+    "function_candidate": "Clear (no Delete)",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⌨",
+    "codepoints": "U+2328",
+    "unicode_name": "KEYBOARD",
+    "function_candidate": "Teclado; candidato selector de teclado",
+    "status": "provisional",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎉",
+    "codepoints": "U+2389",
+    "unicode_name": "CIRCLED HORIZONTAL BAR WITH NOTCH",
+    "function_candidate": "Pause",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎊",
+    "codepoints": "U+238A",
+    "unicode_name": "CIRCLED TRIANGLE DOWN",
+    "function_candidate": "Break / interrupción",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎚",
+    "codepoints": "U+239A",
+    "unicode_name": "CLEAR SCREEN SYMBOL",
+    "function_candidate": "Clear Screen",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⎙",
+    "codepoints": "U+2399",
+    "unicode_name": "PRINT SCREEN SYMBOL",
+    "function_candidate": "Print Screen (no imprimir documento)",
+    "status": "documentado",
+    "origin": "usuario v1.3",
+    "category": "histórico"
+  },
+  {
+    "symbol": "⏻",
+    "codepoints": "U+23FB",
+    "unicode_name": "POWER SYMBOL",
+    "function_candidate": "Power / standby (no asumir apagado)",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⏼",
+    "codepoints": "U+23FC",
+    "unicode_name": "POWER ON-OFF SYMBOL",
+    "function_candidate": "Power On/Off",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⏽",
+    "codepoints": "U+23FD",
+    "unicode_name": "POWER ON SYMBOL",
+    "function_candidate": "Power On",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⭘",
+    "codepoints": "U+2B58",
+    "unicode_name": "HEAVY CIRCLE",
+    "function_candidate": "Power Off; HEAVY CIRCLE según nombre Unicode",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⏾",
+    "codepoints": "U+23FE",
+    "unicode_name": "POWER SLEEP SYMBOL",
+    "function_candidate": "Power Sleep",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⎀",
+    "codepoints": "U+2380",
+    "unicode_name": "INSERTION SYMBOL",
+    "function_candidate": "Insert",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "␣",
+    "codepoints": "U+2423",
+    "unicode_name": "OPEN BOX",
+    "function_candidate": "Space; representación gráfica del espacio",
+    "status": "documentado",
+    "origin": "usuario v1.4",
+    "category": "alimentación/teclado"
+  },
+  {
+    "symbol": "⌘",
+    "codepoints": "U+2318",
+    "unicode_name": "PLACE OF INTEREST SIGN",
+    "function_candidate": "Command",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⌥",
+    "codepoints": "U+2325",
+    "unicode_name": "OPTION KEY",
+    "function_candidate": "Option",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⌫",
+    "codepoints": "U+232B",
+    "unicode_name": "ERASE TO THE LEFT",
+    "function_candidate": "Backspace",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎆",
+    "codepoints": "U+2386",
+    "unicode_name": "ENTER SYMBOL",
+    "function_candidate": "Enter",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎗",
+    "codepoints": "U+2397",
+    "unicode_name": "PREVIOUS PAGE",
+    "function_candidate": "Página anterior",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎘",
+    "codepoints": "U+2398",
+    "unicode_name": "NEXT PAGE",
+    "function_candidate": "Página siguiente",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎌",
+    "codepoints": "U+238C",
+    "unicode_name": "UNDO SYMBOL",
+    "function_candidate": "Deshacer",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "␥",
+    "codepoints": "U+2425",
+    "unicode_name": "SYMBOL FOR DELETE FORM TWO",
+    "function_candidate": "Borrado reversible",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎄",
+    "codepoints": "U+2384",
+    "unicode_name": "COMPOSITION SYMBOL",
+    "function_candidate": "Compose",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎖",
+    "codepoints": "U+2396",
+    "unicode_name": "DECIMAL SEPARATOR KEY SYMBOL",
+    "function_candidate": "Separador decimal",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⍽",
+    "codepoints": "U+237D",
+    "unicode_name": "SHOULDERED OPEN BOX",
+    "function_candidate": "Espacio inseparable",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "␢",
+    "codepoints": "U+2422",
+    "unicode_name": "BLANK SYMBOL",
+    "function_candidate": "Representación gráfica de espacio",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "␠",
+    "codepoints": "U+2420",
+    "unicode_name": "SYMBOL FOR SPACE",
+    "function_candidate": "Representación gráfica de espacio",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎁",
+    "codepoints": "U+2381",
+    "unicode_name": "CONTINUOUS UNDERLINE SYMBOL",
+    "function_candidate": "Subrayado continuo",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎂",
+    "codepoints": "U+2382",
+    "unicode_name": "DISCONTINUOUS UNDERLINE SYMBOL",
+    "function_candidate": "Subrayado discontinuo",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎃",
+    "codepoints": "U+2383",
+    "unicode_name": "EMPHASIS SYMBOL",
+    "function_candidate": "Énfasis",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⎅",
+    "codepoints": "U+2385",
+    "unicode_name": "WHITE SQUARE WITH CENTRE VERTICAL LINE",
+    "function_candidate": "Centrar",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "teclado"
+  },
+  {
+    "symbol": "⌃",
+    "codepoints": "U+2303",
+    "unicode_name": "UP ARROWHEAD",
+    "function_candidate": "Control en mapas macOS",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇥",
+    "codepoints": "U+21E5",
+    "unicode_name": "RIGHTWARDS ARROW TO BAR",
+    "function_candidate": "Tab siguiente",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇤",
+    "codepoints": "U+21E4",
+    "unicode_name": "LEFTWARDS ARROW TO BAR",
+    "function_candidate": "Tab anterior",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇦",
+    "codepoints": "U+21E6",
+    "unicode_name": "LEFTWARDS WHITE ARROW",
+    "function_candidate": "Izquierda hueca",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇨",
+    "codepoints": "U+21E8",
+    "unicode_name": "RIGHTWARDS WHITE ARROW",
+    "function_candidate": "Derecha hueca",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇐",
+    "codepoints": "U+21D0",
+    "unicode_name": "LEFTWARDS DOUBLE ARROW",
+    "function_candidate": "Izquierda doble",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇒",
+    "codepoints": "U+21D2",
+    "unicode_name": "RIGHTWARDS DOUBLE ARROW",
+    "function_candidate": "Derecha doble",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇑",
+    "codepoints": "U+21D1",
+    "unicode_name": "UPWARDS DOUBLE ARROW",
+    "function_candidate": "Arriba doble",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⇓",
+    "codepoints": "U+21D3",
+    "unicode_name": "DOWNWARDS DOUBLE ARROW",
+    "function_candidate": "Abajo doble",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "↵",
+    "codepoints": "U+21B5",
+    "unicode_name": "DOWNWARDS ARROW WITH CORNER LEFTWARDS",
+    "function_candidate": "Return alternativo",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "navegación"
+  },
+  {
+    "symbol": "⏵",
+    "codepoints": "U+23F5",
+    "unicode_name": "BLACK MEDIUM RIGHT-POINTING TRIANGLE",
+    "function_candidate": "Play",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏸",
+    "codepoints": "U+23F8",
+    "unicode_name": "DOUBLE VERTICAL BAR",
+    "function_candidate": "Pause multimedia",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏯",
+    "codepoints": "U+23EF",
+    "unicode_name": "BLACK RIGHT-POINTING TRIANGLE WITH DOUBLE VERTICAL BAR",
+    "function_candidate": "Play/Pause",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏹",
+    "codepoints": "U+23F9",
+    "unicode_name": "BLACK SQUARE FOR STOP",
+    "function_candidate": "Stop",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏮",
+    "codepoints": "U+23EE",
+    "unicode_name": "BLACK LEFT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR",
+    "function_candidate": "Pista anterior",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏭",
+    "codepoints": "U+23ED",
+    "unicode_name": "BLACK RIGHT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR",
+    "function_candidate": "Pista siguiente",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏪",
+    "codepoints": "U+23EA",
+    "unicode_name": "BLACK LEFT-POINTING DOUBLE TRIANGLE",
+    "function_candidate": "Retroceso rápido",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏩",
+    "codepoints": "U+23E9",
+    "unicode_name": "BLACK RIGHT-POINTING DOUBLE TRIANGLE",
+    "function_candidate": "Avance rápido",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏺",
+    "codepoints": "U+23FA",
+    "unicode_name": "BLACK CIRCLE FOR RECORD",
+    "function_candidate": "Grabar",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "⏏",
+    "codepoints": "U+23CF",
+    "unicode_name": "EJECT SYMBOL",
+    "function_candidate": "Expulsar",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔀",
+    "codepoints": "U+1F500",
+    "unicode_name": "TWISTED RIGHTWARDS ARROWS",
+    "function_candidate": "Aleatorio",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔁",
+    "codepoints": "U+1F501",
+    "unicode_name": "CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS",
+    "function_candidate": "Repetir",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔂",
+    "codepoints": "U+1F502",
+    "unicode_name": "CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS WITH CIRCLED ONE OVERLAY",
+    "function_candidate": "Repetir una pista",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔇",
+    "codepoints": "U+1F507",
+    "unicode_name": "SPEAKER WITH CANCELLATION STROKE",
+    "function_candidate": "Silenciar",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔈",
+    "codepoints": "U+1F508",
+    "unicode_name": "SPEAKER",
+    "function_candidate": "Altavoz bajo",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔉",
+    "codepoints": "U+1F509",
+    "unicode_name": "SPEAKER WITH ONE SOUND WAVE",
+    "function_candidate": "Altavoz medio",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔊",
+    "codepoints": "U+1F50A",
+    "unicode_name": "SPEAKER WITH THREE SOUND WAVES",
+    "function_candidate": "Altavoz alto",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔅",
+    "codepoints": "U+1F505",
+    "unicode_name": "LOW BRIGHTNESS SYMBOL",
+    "function_candidate": "Brillo bajo",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "🔆",
+    "codepoints": "U+1F506",
+    "unicode_name": "HIGH BRIGHTNESS SYMBOL",
+    "function_candidate": "Brillo alto",
+    "status": "documentado",
+    "origin": "investigación v1.4",
+    "category": "multimedia"
+  },
+  {
+    "symbol": "☀",
+    "codepoints": "U+2600",
+    "unicode_name": "BLACK SUN WITH RAYS",
+    "function_candidate": "Brillo",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "☾",
+    "codepoints": "U+263E",
+    "unicode_name": "LAST QUARTER MOON",
+    "function_candidate": "Modo nocturno",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⚙",
+    "codepoints": "U+2699",
+    "unicode_name": "GEAR",
+    "function_candidate": "Ajustes",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⚡",
+    "codepoints": "U+26A1",
+    "unicode_name": "HIGH VOLTAGE SIGN",
+    "function_candidate": "Rendimiento",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⟳",
+    "codepoints": "U+27F3",
+    "unicode_name": "CLOCKWISE GAPPED CIRCLE ARROW",
+    "function_candidate": "Actualizar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "↶",
+    "codepoints": "U+21B6",
+    "unicode_name": "ANTICLOCKWISE TOP SEMICIRCLE ARROW",
+    "function_candidate": "Deshacer",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "↷",
+    "codepoints": "U+21B7",
+    "unicode_name": "CLOCKWISE TOP SEMICIRCLE ARROW",
+    "function_candidate": "Rehacer",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⛶",
+    "codepoints": "U+26F6",
+    "unicode_name": "SQUARE FOUR CORNERS",
+    "function_candidate": "Pantalla completa",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⊕",
+    "codepoints": "U+2295",
+    "unicode_name": "CIRCLED PLUS",
+    "function_candidate": "Añadir",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⊖",
+    "codepoints": "U+2296",
+    "unicode_name": "CIRCLED MINUS",
+    "function_candidate": "Reducir",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⊗",
+    "codepoints": "U+2297",
+    "unicode_name": "CIRCLED TIMES",
+    "function_candidate": "Cancelar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "✓",
+    "codepoints": "U+2713",
+    "unicode_name": "CHECK MARK",
+    "function_candidate": "Confirmar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "✂",
+    "codepoints": "U+2702",
+    "unicode_name": "BLACK SCISSORS",
+    "function_candidate": "Cortar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⧉",
+    "codepoints": "U+29C9",
+    "unicode_name": "TWO JOINED SQUARES",
+    "function_candidate": "Duplicar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "📋",
+    "codepoints": "U+1F4CB",
+    "unicode_name": "CLIPBOARD",
+    "function_candidate": "Pegar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "💾",
+    "codepoints": "U+1F4BE",
+    "unicode_name": "FLOPPY DISK",
+    "function_candidate": "Guardar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🖶",
+    "codepoints": "U+1F5B6",
+    "unicode_name": "PRINTER ICON",
+    "function_candidate": "Imprimir",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🖩",
+    "codepoints": "U+1F5A9",
+    "unicode_name": "POCKET CALCULATOR",
+    "function_candidate": "Calculadora",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🔍",
+    "codepoints": "U+1F50D",
+    "unicode_name": "LEFT-POINTING MAGNIFYING GLASS",
+    "function_candidate": "Buscar",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⚲",
+    "codepoints": "U+26B2",
+    "unicode_name": "NEUTER",
+    "function_candidate": "Anclaje (forma candidata; nombre Unicode no indica anclaje)",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "⌂",
+    "codepoints": "U+2302",
+    "unicode_name": "HOUSE",
+    "function_candidate": "Inicio",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "☷",
+    "codepoints": "U+2637",
+    "unicode_name": "TRIGRAM FOR EARTH",
+    "function_candidate": "Cuadrícula",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🗔",
+    "codepoints": "U+1F5D4",
+    "unicode_name": "DESKTOP WINDOW",
+    "function_candidate": "Ventana",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🔒",
+    "codepoints": "U+1F512",
+    "unicode_name": "LOCK",
+    "function_candidate": "Bloquear",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🔓",
+    "codepoints": "U+1F513",
+    "unicode_name": "OPEN LOCK",
+    "function_candidate": "Desbloquear",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "🎙",
+    "codepoints": "U+1F399",
+    "unicode_name": "STUDIO MICROPHONE",
+    "function_candidate": "Micrófono",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  },
+  {
+    "symbol": "📷",
+    "codepoints": "U+1F4F7",
+    "unicode_name": "CAMERA",
+    "function_candidate": "Captura/cámara",
+    "status": "provisional",
+    "origin": "investigación v1.4",
+    "category": "sistema/productividad"
+  }
+]

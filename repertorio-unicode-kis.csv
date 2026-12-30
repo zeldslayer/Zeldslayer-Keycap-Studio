@@ -1,0 +1,129 @@
+﻿symbol,codepoints,unicode_name,function_candidate,status,origin,category
+✲,U+2732,OPEN CENTRE ASTERISK,Asterisco abierto; candidato a función personalizada,provisional,usuario v1.3,histórico
+⎈,U+2388,HELM SYMBOL,Control,documentado,usuario v1.3,histórico
+⎇,U+2387,ALTERNATIVE KEY SYMBOL,Alt / tecla alternativa,documentado,usuario v1.3,histórico
+⇞,U+21DE,UPWARDS ARROW WITH DOUBLE STROKE,Page Up,documentado,usuario v1.3,histórico
+⇟,U+21DF,DOWNWARDS ARROW WITH DOUBLE STROKE,Page Down,documentado,usuario v1.3,histórico
+↹,U+21B9,LEFTWARDS ARROW TO BAR OVER RIGHTWARDS ARROW TO BAR,Tab / Shift+Tab,documentado,usuario v1.3,histórico
+⇆,U+21C6,LEFTWARDS ARROW OVER RIGHTWARDS ARROW,Intercambio o navegación bidireccional,provisional,usuario v1.3,histórico
+•,U+2022,BULLET,Viñeta; posible marcador funcional,provisional,usuario v1.3,histórico
+🄰,U+1F130,SQUARED LATIN CAPITAL LETTER A,A en recuadro; candidato Caps Lock/estado,provisional,usuario v1.3,histórico
+🅰,U+1F170,NEGATIVE SQUARED LATIN CAPITAL LETTER A,A en recuadro negativo; candidato Caps Lock/estado,provisional,usuario v1.3,histórico
+⇪,U+21EA,UPWARDS WHITE ARROW FROM BAR,Caps Lock,documentado,usuario v1.3,histórico
+⇧,U+21E7,UPWARDS WHITE ARROW,Shift / selección nivel 2,documentado,usuario v1.3,histórico
+⇫,U+21EB,UPWARDS WHITE ARROW ON PEDESTAL,Bloqueo nivel 2,documentado,usuario v1.3,histórico
+⇬,U+21EC,UPWARDS WHITE ARROW ON PEDESTAL WITH HORIZONTAL BAR,Caps Lock,documentado,usuario v1.3,histórico
+⇭,U+21ED,UPWARDS WHITE ARROW ON PEDESTAL WITH VERTICAL BAR,Num Lock,documentado,usuario v1.3,histórico
+⇮,U+21EE,UPWARDS WHITE DOUBLE ARROW,Selección nivel 3 (posible AltGr según mapa),documentado,usuario v1.3,histórico
+⇯,U+21EF,UPWARDS WHITE DOUBLE ARROW ON PEDESTAL,Bloqueo nivel 3,documentado,usuario v1.3,histórico
+⮸,U+2BB8,UPWARDS WHITE ARROW FROM BAR WITH HORIZONTAL BAR,Caps Lock,documentado,usuario v1.3,histórico
+⮹,U+2BB9,UP ARROWHEAD IN A RECTANGLE BOX,Escape,documentado,usuario v1.3,histórico
+⌤,U+2324,UP ARROWHEAD BETWEEN TWO HORIZONTAL BARS,Enter,documentado,usuario v1.3,histórico
+↖,U+2196,NORTH WEST ARROW,Noroeste; candidato Home,provisional,usuario v1.3,histórico
+↘,U+2198,SOUTH EAST ARROW,Sureste; candidato End,provisional,usuario v1.3,histórico
+⌦,U+2326,ERASE TO THE RIGHT,Delete hacia la derecha,documentado,usuario v1.3,histórico
+⎋,U+238B,BROKEN CIRCLE WITH NORTHWEST ARROW,Escape,documentado,usuario v1.3,histórico
+⤒,U+2912,UPWARDS ARROW TO BAR,Flecha arriba con tope; candidato inicio/límite,provisional,usuario v1.3,histórico
+⤓,U+2913,DOWNWARDS ARROW TO BAR,Flecha abajo con tope; candidato fin/límite,provisional,usuario v1.3,histórico
+▤,U+25A4,SQUARE WITH HORIZONTAL FILL,Cuadrado con relleno horizontal; candidato menú/lista,provisional,usuario v1.3,histórico
+☰,U+2630,TRIGRAM FOR HEAVEN,Trigrama; candidato menú,provisional,usuario v1.3,histórico
+«,U+00AB,LEFT-POINTING DOUBLE ANGLE QUOTATION MARK,Comilla angular izquierda; candidato navegación anterior,provisional,usuario v1.3,histórico
+»,U+00BB,RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK,Comilla angular derecha; candidato navegación siguiente,provisional,usuario v1.3,histórico
+←,U+2190,LEFTWARDS ARROW,Flecha izquierda,direccional,usuario v1.3,histórico
+→,U+2192,RIGHTWARDS ARROW,Flecha derecha,direccional,usuario v1.3,histórico
+↑,U+2191,UPWARDS ARROW,Flecha arriba,direccional,usuario v1.3,histórico
+↓,U+2193,DOWNWARDS ARROW,Flecha abajo,direccional,usuario v1.3,histórico
+↩︎,U+21A9 U+FE0E,LEFTWARDS ARROW WITH HOOK,Retorno/retroceso candidato; conservar VS15,provisional,usuario v1.3,histórico
+⇩,U+21E9,DOWNWARDS WHITE ARROW,Flecha hueca inferior; candidato Caps Lock solo en contexto GMK,provisional,usuario v1.3,histórico
+⇱,U+21F1,NORTH WEST ARROW TO CORNER,Home,documentado,usuario v1.3,histórico
+⇲,U+21F2,SOUTH EAST ARROW TO CORNER,End,documentado,usuario v1.3,histórico
+↸,U+21B8,NORTH WEST ARROW TO LONG BAR,Home,documentado,usuario v1.3,histórico
+⏎,U+23CE,RETURN SYMBOL,Return,documentado,usuario v1.3,histórico
+↲,U+21B2,DOWNWARDS ARROW WITH TIP LEFTWARDS,Retorno candidato,provisional,usuario v1.3,histórico
+⮐,U+2B90,RETURN LEFT,Return izquierdo,documentado,usuario v1.3,histórico
+⌧,U+2327,X IN A RECTANGLE BOX,Clear (no Delete),documentado,usuario v1.3,histórico
+⌨,U+2328,KEYBOARD,Teclado; candidato selector de teclado,provisional,usuario v1.3,histórico
+⎉,U+2389,CIRCLED HORIZONTAL BAR WITH NOTCH,Pause,documentado,usuario v1.3,histórico
+⎊,U+238A,CIRCLED TRIANGLE DOWN,Break / interrupción,documentado,usuario v1.3,histórico
+⎚,U+239A,CLEAR SCREEN SYMBOL,Clear Screen,documentado,usuario v1.3,histórico
+⎙,U+2399,PRINT SCREEN SYMBOL,Print Screen (no imprimir documento),documentado,usuario v1.3,histórico
+⏻,U+23FB,POWER SYMBOL,Power / standby (no asumir apagado),documentado,usuario v1.4,alimentación/teclado
+⏼,U+23FC,POWER ON-OFF SYMBOL,Power On/Off,documentado,usuario v1.4,alimentación/teclado
+⏽,U+23FD,POWER ON SYMBOL,Power On,documentado,usuario v1.4,alimentación/teclado
+⭘,U+2B58,HEAVY CIRCLE,Power Off; HEAVY CIRCLE según nombre Unicode,documentado,usuario v1.4,alimentación/teclado
+⏾,U+23FE,POWER SLEEP SYMBOL,Power Sleep,documentado,usuario v1.4,alimentación/teclado
+⎀,U+2380,INSERTION SYMBOL,Insert,documentado,usuario v1.4,alimentación/teclado
+␣,U+2423,OPEN BOX,Space; representación gráfica del espacio,documentado,usuario v1.4,alimentación/teclado
+⌘,U+2318,PLACE OF INTEREST SIGN,Command,documentado,investigación v1.4,teclado
+⌥,U+2325,OPTION KEY,Option,documentado,investigación v1.4,teclado
+⌫,U+232B,ERASE TO THE LEFT,Backspace,documentado,investigación v1.4,teclado
+⎆,U+2386,ENTER SYMBOL,Enter,documentado,investigación v1.4,teclado
+⎗,U+2397,PREVIOUS PAGE,Página anterior,documentado,investigación v1.4,teclado
+⎘,U+2398,NEXT PAGE,Página siguiente,documentado,investigación v1.4,teclado
+⎌,U+238C,UNDO SYMBOL,Deshacer,documentado,investigación v1.4,teclado
+␥,U+2425,SYMBOL FOR DELETE FORM TWO,Borrado reversible,documentado,investigación v1.4,teclado
+⎄,U+2384,COMPOSITION SYMBOL,Compose,documentado,investigación v1.4,teclado
+⎖,U+2396,DECIMAL SEPARATOR KEY SYMBOL,Separador decimal,documentado,investigación v1.4,teclado
+⍽,U+237D,SHOULDERED OPEN BOX,Espacio inseparable,documentado,investigación v1.4,teclado
+␢,U+2422,BLANK SYMBOL,Representación gráfica de espacio,documentado,investigación v1.4,teclado
+␠,U+2420,SYMBOL FOR SPACE,Representación gráfica de espacio,documentado,investigación v1.4,teclado
+⎁,U+2381,CONTINUOUS UNDERLINE SYMBOL,Subrayado continuo,documentado,investigación v1.4,teclado
+⎂,U+2382,DISCONTINUOUS UNDERLINE SYMBOL,Subrayado discontinuo,documentado,investigación v1.4,teclado
+⎃,U+2383,EMPHASIS SYMBOL,Énfasis,documentado,investigación v1.4,teclado
+⎅,U+2385,WHITE SQUARE WITH CENTRE VERTICAL LINE,Centrar,documentado,investigación v1.4,teclado
+⌃,U+2303,UP ARROWHEAD,Control en mapas macOS,provisional,investigación v1.4,navegación
+⇥,U+21E5,RIGHTWARDS ARROW TO BAR,Tab siguiente,provisional,investigación v1.4,navegación
+⇤,U+21E4,LEFTWARDS ARROW TO BAR,Tab anterior,provisional,investigación v1.4,navegación
+⇦,U+21E6,LEFTWARDS WHITE ARROW,Izquierda hueca,provisional,investigación v1.4,navegación
+⇨,U+21E8,RIGHTWARDS WHITE ARROW,Derecha hueca,provisional,investigación v1.4,navegación
+⇐,U+21D0,LEFTWARDS DOUBLE ARROW,Izquierda doble,provisional,investigación v1.4,navegación
+⇒,U+21D2,RIGHTWARDS DOUBLE ARROW,Derecha doble,provisional,investigación v1.4,navegación
+⇑,U+21D1,UPWARDS DOUBLE ARROW,Arriba doble,provisional,investigación v1.4,navegación
+⇓,U+21D3,DOWNWARDS DOUBLE ARROW,Abajo doble,provisional,investigación v1.4,navegación
+↵,U+21B5,DOWNWARDS ARROW WITH CORNER LEFTWARDS,Return alternativo,provisional,investigación v1.4,navegación
+⏵,U+23F5,BLACK MEDIUM RIGHT-POINTING TRIANGLE,Play,documentado,investigación v1.4,multimedia
+⏸,U+23F8,DOUBLE VERTICAL BAR,Pause multimedia,documentado,investigación v1.4,multimedia
+⏯,U+23EF,BLACK RIGHT-POINTING TRIANGLE WITH DOUBLE VERTICAL BAR,Play/Pause,documentado,investigación v1.4,multimedia
+⏹,U+23F9,BLACK SQUARE FOR STOP,Stop,documentado,investigación v1.4,multimedia
+⏮,U+23EE,BLACK LEFT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR,Pista anterior,documentado,investigación v1.4,multimedia
+⏭,U+23ED,BLACK RIGHT-POINTING DOUBLE TRIANGLE WITH VERTICAL BAR,Pista siguiente,documentado,investigación v1.4,multimedia
+⏪,U+23EA,BLACK LEFT-POINTING DOUBLE TRIANGLE,Retroceso rápido,documentado,investigación v1.4,multimedia
+⏩,U+23E9,BLACK RIGHT-POINTING DOUBLE TRIANGLE,Avance rápido,documentado,investigación v1.4,multimedia
+⏺,U+23FA,BLACK CIRCLE FOR RECORD,Grabar,documentado,investigación v1.4,multimedia
+⏏,U+23CF,EJECT SYMBOL,Expulsar,documentado,investigación v1.4,multimedia
+🔀,U+1F500,TWISTED RIGHTWARDS ARROWS,Aleatorio,documentado,investigación v1.4,multimedia
+🔁,U+1F501,CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS,Repetir,documentado,investigación v1.4,multimedia
+🔂,U+1F502,CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS WITH CIRCLED ONE OVERLAY,Repetir una pista,documentado,investigación v1.4,multimedia
+🔇,U+1F507,SPEAKER WITH CANCELLATION STROKE,Silenciar,documentado,investigación v1.4,multimedia
+🔈,U+1F508,SPEAKER,Altavoz bajo,documentado,investigación v1.4,multimedia
+🔉,U+1F509,SPEAKER WITH ONE SOUND WAVE,Altavoz medio,documentado,investigación v1.4,multimedia
+🔊,U+1F50A,SPEAKER WITH THREE SOUND WAVES,Altavoz alto,documentado,investigación v1.4,multimedia
+🔅,U+1F505,LOW BRIGHTNESS SYMBOL,Brillo bajo,documentado,investigación v1.4,multimedia
+🔆,U+1F506,HIGH BRIGHTNESS SYMBOL,Brillo alto,documentado,investigación v1.4,multimedia
+☀,U+2600,BLACK SUN WITH RAYS,Brillo,provisional,investigación v1.4,sistema/productividad
+☾,U+263E,LAST QUARTER MOON,Modo nocturno,provisional,investigación v1.4,sistema/productividad
+⚙,U+2699,GEAR,Ajustes,provisional,investigación v1.4,sistema/productividad
+⚡,U+26A1,HIGH VOLTAGE SIGN,Rendimiento,provisional,investigación v1.4,sistema/productividad
+⟳,U+27F3,CLOCKWISE GAPPED CIRCLE ARROW,Actualizar,provisional,investigación v1.4,sistema/productividad
+↶,U+21B6,ANTICLOCKWISE TOP SEMICIRCLE ARROW,Deshacer,provisional,investigación v1.4,sistema/productividad
+↷,U+21B7,CLOCKWISE TOP SEMICIRCLE ARROW,Rehacer,provisional,investigación v1.4,sistema/productividad
+⛶,U+26F6,SQUARE FOUR CORNERS,Pantalla completa,provisional,investigación v1.4,sistema/productividad
+⊕,U+2295,CIRCLED PLUS,Añadir,provisional,investigación v1.4,sistema/productividad
+⊖,U+2296,CIRCLED MINUS,Reducir,provisional,investigación v1.4,sistema/productividad
+⊗,U+2297,CIRCLED TIMES,Cancelar,provisional,investigación v1.4,sistema/productividad
+✓,U+2713,CHECK MARK,Confirmar,provisional,investigación v1.4,sistema/productividad
+✂,U+2702,BLACK SCISSORS,Cortar,provisional,investigación v1.4,sistema/productividad
+⧉,U+29C9,TWO JOINED SQUARES,Duplicar,provisional,investigación v1.4,sistema/productividad
+📋,U+1F4CB,CLIPBOARD,Pegar,provisional,investigación v1.4,sistema/productividad
+💾,U+1F4BE,FLOPPY DISK,Guardar,provisional,investigación v1.4,sistema/productividad
+🖶,U+1F5B6,PRINTER ICON,Imprimir,provisional,investigación v1.4,sistema/productividad
+🖩,U+1F5A9,POCKET CALCULATOR,Calculadora,provisional,investigación v1.4,sistema/productividad
+🔍,U+1F50D,LEFT-POINTING MAGNIFYING GLASS,Buscar,provisional,investigación v1.4,sistema/productividad
+⚲,U+26B2,NEUTER,Anclaje (forma candidata; nombre Unicode no indica anclaje),provisional,investigación v1.4,sistema/productividad
+⌂,U+2302,HOUSE,Inicio,provisional,investigación v1.4,sistema/productividad
+☷,U+2637,TRIGRAM FOR EARTH,Cuadrícula,provisional,investigación v1.4,sistema/productividad
+🗔,U+1F5D4,DESKTOP WINDOW,Ventana,provisional,investigación v1.4,sistema/productividad
+🔒,U+1F512,LOCK,Bloquear,provisional,investigación v1.4,sistema/productividad
+🔓,U+1F513,OPEN LOCK,Desbloquear,provisional,investigación v1.4,sistema/productividad
+🎙,U+1F399,STUDIO MICROPHONE,Micrófono,provisional,investigación v1.4,sistema/productividad
+📷,U+1F4F7,CAMERA,Captura/cámara,provisional,investigación v1.4,sistema/productividad
